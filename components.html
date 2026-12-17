@@ -3,27 +3,135 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Team Hover: Components</title>
+  <title>FocusRing: Components</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<p><a href="index.html">Overview</a> | <a href="components.html">Components</a> | <a href="demo.html">Final demo</a></p>
+<header class="site-header">
+  <div class="header-inner">
+    <div>
+      <p class="brand-name">FocusRing</p>
+      <p class="brand-tagline">A Pomodoro study timer by Aashi &amp; Beatrice</p>
+    </div>
+    <nav>
+      <a href="index.html">Overview</a>
+      <a href="components.html" class="active">Components</a>
+      <a href="demo.html">Final demo</a>
+    </nav>
+  </div>
+</header>
 
-<h1>Components</h1>
+<main>
 
-<h2>Potentiometer angle sensor</h2>
+  <h1>Components</h1>
+  <p class="lead">FocusRing is one board, a case and our code. Here is each part working on its own.</p>
 
-<p>A potentiometer at the pivot measures the arm's angle. The Pico reads it on pin GP26 as a number from 0 to 65535. We recorded the reading with the arm at 0 and at 90 degrees, and convert between the two. To test it, we held the arm at -60, 0, and 60 degrees and checked the angle printed in Thonny.</p>
+  <figure class="feature">
+    <img src="media/focusring-photo.jpg" alt="Holding the Circuit Playground Express, plugged into a laptop by USB, with its lights glowing warm white. Our code is open in Thonny on the laptop screen behind it.">
+  </figure>
 
-<img src="media/pot-mount.jpg" alt="The stand clamped under a lab bench with the arm hanging free." width="300">
-<img src="media/pot-wire-signal.jpg" alt="A jumper from the potentiometer's center pin to GP26." width="300">
+  <section class="card">
+    <span class="tag">Board</span>
+    <h2>Circuit Playground Express</h2>
+    <p>The Adafruit Circuit Playground Express is a small round board with a microcontroller, ten color LEDs, two buttons, a slide switch and a speaker built in. It runs our CircuitPython program and is powered by a USB cable from the laptop, which we also use to save the code onto it (shown above in Thonny).</p>
+  </section>
 
-<h2>Transistor switch</h2>
+  <section class="card">
+    <span class="tag">Output</span>
+    <h2>LED ring (10 NeoPixels)</h2>
+    <p>The lights show what the timer is doing. When it is idle, six lights glow in an alternating pattern. During a work period they are a soft warm white, which we found easier on the eyes than bright white while studying, and during breaks they turn into a rainbow. With the countdown shown, the lights turn off one at a time as the period runs down, so each light is a tenth of the period. All ten update at the same moment, so the ring does not flicker.</p>
+    <div class="media-grid">
+      <figure>
+        <video src="media/long-break.mp4" poster="media/long-break-poster.jpg" controls playsinline preload="metadata"></video>
+        <figcaption>Warm white work light changing to the rainbow break.</figcaption>
+      </figure>
+    </div>
+  </section>
 
-<p>The motor needs more current than a Pico pin can supply, so a transistor switches it on and off for the Pico. We tested the transistor on an LED first: the LED blinks once a second, driven only through the transistor.</p>
+  <section class="card">
+    <span class="tag">Input</span>
+    <h2>Button A: start, pause and end</h2>
+    <p>Clicking A in the idle state starts the first work period. Clicking it again pauses the timer, and another click resumes it from the same point. Holding it for one second ends the session and returns to idle. The code measures how long the button is held to tell a click from a hold.</p>
+    <div class="media-grid">
+      <figure>
+        <video src="media/button-a-start.mp4" poster="media/button-a-start-poster.jpg" controls playsinline preload="metadata"></video>
+        <figcaption>Clicking A starts the first work period.</figcaption>
+      </figure>
+      <figure>
+        <video src="media/pause.mp4" poster="media/pause-poster.jpg" controls playsinline preload="metadata"></video>
+        <figcaption>Clicking A pauses and resumes.</figcaption>
+      </figure>
+      <figure>
+        <video src="media/end-session.mp4" poster="media/end-session-poster.jpg" controls playsinline preload="metadata"></video>
+        <figcaption>Holding A ends the session.</figcaption>
+      </figure>
+    </div>
+  </section>
 
-<img src="media/transistor-step3-led.jpg" alt="The transistor test circuit, with the LED between the emitter and the negative rail." width="400">
+  <section class="card">
+    <span class="tag">Input</span>
+    <h2>Button B: brightness and sound</h2>
+    <p>Each click of B turns the brightness up a step. Holding it for one second turns the sound off, and holding it again turns the sound back on with a short confirmation beep.</p>
+    <div class="media-grid">
+      <figure>
+        <video src="media/button-b.mp4" poster="media/button-b-poster.jpg" controls playsinline preload="metadata"></video>
+        <figcaption>Clicking B for brightness, holding B for sound.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="card">
+    <span class="tag">Input</span>
+    <h2>Slide switch: show or hide the countdown</h2>
+    <p>In one position the lights turn off one by one as time passes. In the other, the ring stays full for the whole period. Which is better depends on the person: hiding the timer removes one more thing to look at, while watching it count down helps some people stay focused. The switch lets each person choose.</p>
+    <div class="media-grid">
+      <figure>
+        <video src="media/switch.mp4" poster="media/switch-poster.jpg" controls playsinline preload="metadata"></video>
+        <figcaption>Flicking the switch to show or hide the countdown.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="card">
+    <span class="tag">Output</span>
+    <h2>Speaker</h2>
+    <p>The speaker plays two quick beeps as a warning when a fifth of the period is left (five minutes before the end of a work period). At the end of every period it plays a three-note melody (C, G, high C), and before the long break it plays a longer melody.</p>
+    <div class="media-grid">
+      <figure>
+        <video src="media/countdown-beeps.mp4" poster="media/countdown-beeps-poster.jpg" controls playsinline preload="metadata"></video>
+        <figcaption>The warning beep, then the end-of-period melody.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="card">
+    <span class="tag">Hardware</span>
+    <h2>Enclosure</h2>
+    <p>We first put the board in a two-part case. We realized the top half made the buttons hard to press, so we took it off. We kept the bottom half, because it made the timer more comfortable to hold.</p>
+  </section>
+
+  <section class="card">
+    <span class="tag">Software</span>
+    <h2>Code (CircuitPython)</h2>
+    <p>Our program is saved on the board as <code>code.py</code>. A loop runs about 50 times a second. Each time, it subtracts the time since the last loop from the time left in the current period (unless the timer is paused), checks the buttons and the switch, plays any beeps that are due, and redraws the lights.</p>
+    <p>The timer follows this list of periods in order, then starts again. Even positions are work periods and odd positions are breaks:</p>
+<pre><code>durations = (work_s, short_rest_s, work_s, short_rest_s,
+             work_s, short_rest_s, work_s, long_rest_s)</code></pre>
+    <p>A light is turned off once its share of the period has passed:</p>
+<pre><code>elif show_countdown and i * durations[phase] &gt;= 10 * remaining:
+    color = off</code></pre>
+    <p>A setting at the top, <code>real_time</code>, switches between real minutes for studying and seconds for testing and filming.</p>
+    <p><a class="button" href="code/final_project.py">View our full code</a></p>
+    <p>We used an AI assistant for help with telling a button click from a hold and with updating all the lights at once, as noted in the comments in our code.</p>
+  </section>
+
+</main>
+
+<footer>ENGR 1050 final project &middot; University of Pennsylvania</footer>
 
 </body>
 </html>

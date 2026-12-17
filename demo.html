@@ -3,20 +3,46 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Team Hover: Final demo</title>
+  <title>FocusRing: Final demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<p><a href="index.html">Overview</a> | <a href="components.html">Components</a> | <a href="demo.html">Final demo</a></p>
+<header class="site-header">
+  <div class="header-inner">
+    <div>
+      <p class="brand-name">FocusRing</p>
+      <p class="brand-tagline">A Pomodoro study timer by Aashi &amp; Beatrice</p>
+    </div>
+    <nav>
+      <a href="index.html">Overview</a>
+      <a href="components.html">Components</a>
+      <a href="demo.html" class="active">Final demo</a>
+    </nav>
+  </div>
+</header>
 
-<h1>Final demo</h1>
+<main>
 
-<p>When the program starts, the Pico reads the arm's angle about 20 times a second and sets the fan's power in proportion to how far the arm is from 45 degrees. Success looks like the arm rising on its own and staying near 45 degrees with nobody touching it.</p>
+  <h1>Final demo</h1>
+  <p class="lead">One full Pomodoro cycle, from the first work period to the long break and back to the start.</p>
 
-<!-- To add a video, upload the .mp4 to the media folder and put its name in src.
-     Or upload it to YouTube as Unlisted, click Share, then Embed, and paste that code here instead. -->
-<video src="media/final-demo.mp4" controls width="560"></video>
+  <section class="card">
+    <h2>How it works</h2>
+    <p>Plug FocusRing into your laptop and six lights show it is ready. One click of button A starts a 25-minute work period under a warm white ring. When a fifth of the period is left, two beeps warn you it is almost over. When it ends, a short melody plays and a 5-minute rainbow break begins. After four work periods, a longer series of beeps announces a 25-minute long break, and then the cycle starts again. You can pause, end a session, change the brightness, mute it, or hide the countdown at any time (see the Components page).</p>
+  </section>
+
+  <figure class="feature">
+    <video src="media/final-demo.mp4" poster="media/final-demo-poster.jpg" controls playsinline preload="metadata"></video>
+  </figure>
+  <p class="note">For this video we set the timer to test mode, so each minute lasts one second, and we sped up some parts of the video.</p>
+
+</main>
+
+<footer>ENGR 1050 final project &middot; University of Pennsylvania</footer>
 
 </body>
 </html>

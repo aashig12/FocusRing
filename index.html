@@ -3,24 +3,46 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Team Hover</title>
+  <title>FocusRing: Pomodoro Study Timer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<p><a href="index.html">Overview</a> | <a href="components.html">Components</a> | <a href="demo.html">Final demo</a></p>
+<header class="site-header">
+  <div class="header-inner">
+    <div>
+      <p class="brand-name">FocusRing</p>
+      <p class="brand-tagline">A Pomodoro study timer by Aashi &amp; Beatrice</p>
+    </div>
+    <nav>
+      <a href="index.html" class="active">Overview</a>
+      <a href="components.html">Components</a>
+      <a href="demo.html">Final demo</a>
+    </nav>
+  </div>
+</header>
 
-<h1>Team Hover</h1>
+<main>
 
-<p>We put a small fan on the end of a pivoting arm and programmed a Raspberry Pi Pico to hold the arm at an angle we choose.</p>
+  <div class="hero">
+    <div>
+      <h1>Stay focused <span class="glow-text">without picking up your phone.</span></h1>
+      <p class="lead">FocusRing is a Pomodoro study timer we built on an Adafruit Circuit Playground Express and programmed in CircuitPython. Work, break, repeat: its ring of lights shows where you are in the cycle.</p>
+    </div>
+    <div class="ring" aria-hidden="true"><span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span><span style="--i:6"></span><span style="--i:7"></span><span style="--i:8"></span><span style="--i:9"></span></div>
+  </div>
 
-<ul>
-  <li><b>Goal:</b> make the arm lift itself to 45 degrees and hover there.</li>
-  <li><b>What we achieved:</b> the arm lifts itself and hovers a few degrees below 45 degrees.</li>
-</ul>
+  <ul class="bullets">
+    <li><b>Goal</b>Make an effective study timer that isn't a phone app. Having your phone nearby is just another distraction, which defeats the purpose, so we wanted a device that plugs straight into a laptop and sits right next to you while you work.</li>
+    <li><b>What we achieved</b>A working timer that runs the whole Pomodoro cycle on its own, from four work periods to the long break and back to the start, with a warning beep before each period ends. Every control we planned works. The one thing we changed was the case: we removed its top half because it made the buttons hard to press.</li>
+  </ul>
 
-<!-- To add a photo, upload it to the media folder and put its name in src. -->
-<img src="media/rig.jpg" alt="The end of the arm, with a small motor and a red propeller." width="470">
+</main>
+
+<footer>ENGR 1050 final project &middot; University of Pennsylvania</footer>
 
 </body>
 </html>
